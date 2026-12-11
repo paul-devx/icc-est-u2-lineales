@@ -22,22 +22,29 @@ public class StackEjemplos {
         //{(a)+(a+b)] - > FALSE
         //({a]+{a+b}) - > TRUE
         //{[a+(a+b)} - > FALSE
-        Stack<Person> stack = new Stack<>();
-        String c = "()[]";
+
+        String c = "([]{})";
         Stack<Character> s = new Stack<>();
+        boolean valido = true;
+        
         for (char c1 : c.toCharArray()) {
-            if (c1 == '(' || c1 == '[' || c1 == '{') s.push(c1);
+            if (c1 == '(' || c1 == '[' || c1 == '{') 
+                s.push(c1);
             else if (c1 == ')' || c1 == ']' || c1 == '}') {
-                //if (s.empty()) 
-                   // return false;
-                //char u = s.pop();
-                //if ((c1 == ')' && u != '(') || (c1 == ']' && u != '[') || (c1 == '}' && u != '{')) 
-                    //return false;
+                if (s.empty()) {
+                valido = false;
+                break;
+                }
+                char u = s.pop();
+                if ((c1 == ')' && u != '(') || (c1 == ']' && u != '[') || (c1 == '}' && u != '{')) {
+                    valido = false;
+                    break;
+                }
             }
         }
-        //return s.empty();
+        if (!s.empty()) valido = false;
     }
-
+    
     private void runEjemplos3() {
         System.out.println("\nE3 -> Stack de Objetos");
 
